@@ -77,7 +77,7 @@
   <script>
     // >>> CHANGE THIS: paste the URL from the endpoint's Click To Call tab (inside initWebRTCWidget("...")).
     //     Use the endpoint of Illia Sandbox_B (PROD) for the submission.
-    var CLICK_TO_CALL_URL = "wss://endpoint-trial.cognigy.ai/77fd033a0e37faec19a40f6df3d7551d08c73262c773bf643f09dfed3eff3eaf/voiceGateway";
+    var CLICK_TO_CALL_URL = "https://endpoint-trial.cognigy.ai/77fd033a0e37faec19a40f6df3d7551d08c73262c773bf643f09dfed3eff3eaf";
 
     // >>> CHANGE THIS: the xApp PIN page = context.xapp.pinPageUrl from a test call (Interaction Panel > INFO > Context).
     var XAPP_PIN_PAGE_URL = "https://static-trial.cognigy.ai";
@@ -199,7 +199,8 @@
         return;
       }
       try {
-        Promise.resolve(window.initWebRTCWidget(CLICK_TO_CALL_URL)).then(function (w) {
+        var configUrl = CLICK_TO_CALL_URL.replace(/^wss:\/\//, 'https://').replace(/\/voiceGateway\/?$/, '');
+        Promise.resolve(window.initWebRTCWidget(configUrl)).then(function (w) {
           widget = w;
           setWidgetTagline();
         }).catch(function (e) {
