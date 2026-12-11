@@ -68,14 +68,19 @@
       <section>
         <h2 data-t="orderTitle"></h2>
         <p data-t="orderText"></p>
-        <a class="btn" href="https://static-trial.cognigy.ai" target="_blank" rel="noopener" data-t="orderLink"></a>
+        <a class="btn" id="orderLink" href="#" target="_blank" rel="noopener" data-t="orderLink"></a>
+        <p class="warn" id="orderNotConfigured" hidden data-t="orderNotConfigured"></p>
       </section>
     </aside>
   </main>
 
   <script>
     // >>> CHANGE THIS: paste the URL from the endpoint's Click To Call tab (inside initWebRTCWidget("...")).
-    var CLICK_TO_CALL_URL = "https://endpoint-trial.cognigy.ai/4ce51e78f5935815e58a5d83ec5e9dbdc65562423e2054ba0bf3ae351ec28790";
+    //     Use the endpoint of Illia Sandbox_B (PROD) for the submission.
+    var CLICK_TO_CALL_URL = "wss://endpoint-trial.cognigy.ai/77fd033a0e37faec19a40f6df3d7551d08c73262c773bf643f09dfed3eff3eaf/voiceGateway";
+
+    // >>> CHANGE THIS: the xApp PIN page = context.xapp.pinPageUrl from a test call (Interaction Panel > INFO > Context).
+    var XAPP_PIN_PAGE_URL = "https://static-trial.cognigy.ai";
 
     var TEXT = {
       en: {
@@ -90,14 +95,22 @@
         notConfigured: 'The call button is not configured yet.',
         widgetTagline: 'Order support',
         orderTitle: 'View my order',
-        orderText: 'During the call the assistant can give you a short code. Open the page below and enter the code to see your order.',
+        orderText: 'During the call, ask the assistant to show your order in the app. You will hear a PIN of letters and digits. Open the page below and enter it within 5 minutes to see your order, or to choose items for a return or a problem report.',
+        orderNotConfigured: 'The order app link is not configured yet.',
         orderLink: 'View my order',
         faq: [
-          ['How long does delivery take?', 'Standard delivery usually takes 3 to 5 working days and Express 1 to 2 working days after dispatch.'],
+          ['How long does delivery take?', 'Standard delivery usually takes 3 to 5 working days and Express 1 to 2 working days after dispatch. Once you are verified, our assistant can tell you the estimate for your own order.'],
           ['Can I cancel after my order has shipped?', 'Once an order has shipped it can’t be cancelled, but you can return it when it arrives.'],
-          ['How do I return a product?', 'Call us with your order number. We will register the return and text you the instructions.'],
+          ['How do I return a product?', 'Call us with your order number. The assistant registers the return and texts you the instructions.'],
           ['Where do I find my order number?', 'In your order confirmation email and in your ElectroVia account. It starts with ORD.'],
-          ['My item arrived damaged. What should I do?', 'Keep the packaging and call us. We will register a damage report and give you a reference.']
+          ['My item arrived damaged. What should I do?', 'Keep the packaging and call us. The assistant registers a damage report and gives you a reference.'],
+          ['An item is missing from my delivery. What should I do?', 'Call us with your order number. The assistant registers a missing-item report and gives you a reference. The ElectroVia team then contacts you about the next steps.'],
+          ['Can I add gift wrap?', 'Yes. Gift wrap can be added or removed while the order is still Processing. The assistant can change it once you are verified.'],
+          ['Which shipping methods do you offer?', 'Standard and Express delivery. The shipping method can be changed while the order is still Processing.'],
+          ['What does Processing mean?', 'We have received your order and are preparing it, but it hasn’t shipped yet. While it is Processing, it can still be changed or cancelled.'],
+          ['How do refunds work?', 'Refunds are handled by ElectroVia separately and can’t be arranged on a call. After a return or cancellation, the refund follows once ElectroVia has processed it.'],
+          ['Which languages can I use?', 'English or Polish. Say “Polish” or “English” at any time during the call.'],
+          ['Can I speak to a person?', 'Yes. Ask the assistant for a person at any time.']
         ]
       },
       pl: {
@@ -112,14 +125,22 @@
         notConfigured: 'Przycisk połączenia nie jest jeszcze skonfigurowany.',
         widgetTagline: 'Obsługa zamówień',
         orderTitle: 'Zobacz moje zamówienie',
-        orderText: 'W trakcie rozmowy asystent może podać krótki kod. Otwórz stronę poniżej i wpisz kod, aby zobaczyć zamówienie.',
+        orderText: 'W trakcie rozmowy poproś asystenta o pokazanie zamówienia w aplikacji. Usłyszysz PIN złożony z liter i cyfr. Otwórz stronę poniżej i wpisz go w ciągu 5 minut, aby zobaczyć zamówienie albo wybrać produkty do zwrotu lub zgłoszenia problemu.',
+        orderNotConfigured: 'Link do aplikacji zamówienia nie jest jeszcze skonfigurowany.',
         orderLink: 'Zobacz moje zamówienie',
         faq: [
-          ['Ile trwa dostawa?', 'Dostawa standardowa trwa zwykle 3–5 dni roboczych, a ekspresowa 1–2 dni robocze od wysyłki.'],
-          ['Czy mogę anulować zamówienie po wysyłce?', 'Wysłanego zamówienia nie można anulować, ale możesz je zwrócić po otrzymaniu.'],
-          ['Jak zwrócić produkt?', 'Zadzwoń do nas z numerem zamówienia. Zarejestrujemy zwrot i wyślemy instrukcję SMS-em.'],
-          ['Gdzie znajdę numer zamówienia?', 'W e-mailu potwierdzającym zamówienie i na koncie ElectroVia. Zaczyna się od ORD.'],
-          ['Produkt dotarł uszkodzony. Co zrobić?', 'Zachowaj opakowanie i zadzwoń do nas. Zarejestrujemy zgłoszenie i podamy numer referencyjny.']
+          ['Ile trwa dostawa?', 'Dostawa standardowa trwa zwykle od 3 do 5 dni roboczych, a ekspresowa od 1 do 2 dni roboczych od wysyłki. Po weryfikacji asystent poda przewidywany termin dostawy Twojego zamówienia.'],
+          ['Czy mogę anulować zamówienie po wysyłce?', 'Wysłanego zamówienia nie można anulować, ale po dostarczeniu można je zwrócić.'],
+          ['Jak zwrócić produkt?', 'Zadzwoń do nas z numerem zamówienia. Asystent zarejestruje zwrot i wyśle instrukcje SMS-em.'],
+          ['Gdzie znajdę numer zamówienia?', 'W e-mailu z potwierdzeniem zamówienia i na koncie ElectroVia. Zaczyna się od ORD.'],
+          ['Produkt dotarł uszkodzony. Co zrobić?', 'Zachowaj opakowanie i zadzwoń do nas. Asystent zarejestruje zgłoszenie uszkodzenia i poda numer zgłoszenia.'],
+          ['W przesyłce brakuje produktu. Co zrobić?', 'Zadzwoń do nas z numerem zamówienia. Asystent zarejestruje zgłoszenie brakującego produktu i poda numer zgłoszenia. Zespół ElectroVia skontaktuje się w sprawie dalszych kroków.'],
+          ['Czy można dodać pakowanie na prezent?', 'Tak. Pakowanie na prezent można dodać lub usunąć, dopóki zamówienie ma status Processing. Asystent może to zmienić po weryfikacji.'],
+          ['Jakie są metody dostawy?', 'Dostawa standardowa i ekspresowa. Metodę dostawy można zmienić, dopóki zamówienie ma status Processing.'],
+          ['Co oznacza status Processing?', 'Zamówienie zostało przyjęte i jest przygotowywane, ale nie zostało jeszcze wysłane. Takie zamówienie można jeszcze zmienić lub anulować.'],
+          ['Jak działają zwroty pieniędzy?', 'Zwroty pieniędzy ElectroVia realizuje osobno i nie można ich ustalić podczas rozmowy. Po zwrocie lub anulowaniu pieniądze zostaną zwrócone, gdy ElectroVia przetworzy zgłoszenie.'],
+          ['W jakich językach mogę rozmawiać?', 'Po polsku lub po angielsku. W każdej chwili rozmowy wystarczy powiedzieć „po polsku” albo „po angielsku”.'],
+          ['Czy mogę porozmawiać z konsultantem?', 'Tak. W każdej chwili możesz poprosić asystenta o konsultanta.']
         ]
       }
     };
@@ -160,6 +181,11 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
     });
+    (function () {
+      var link = document.getElementById('orderLink');
+      var ok = /^https:\/\//.test(XAPP_PIN_PAGE_URL);
+      if (ok) { link.href = XAPP_PIN_PAGE_URL; } else { link.hidden = true; document.getElementById('orderNotConfigured').hidden = false; }
+    })();
     setLang('en');
   </script>
 
